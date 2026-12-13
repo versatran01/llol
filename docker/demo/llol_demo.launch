@@ -1,0 +1,23 @@
+<launch>
+    <!-- Headless LLOL demo: pcap player (replaces ouster driver + decoder) + llol odometry -->
+    <arg name="pcap"/>
+    <arg name="meta"/>
+    <arg name="divide" default="8"/>
+    <arg name="rate" default="1.0"/>
+    <arg name="tbb" default="0"/>
+    <arg name="log" default="5"/>
+
+    <include file="$(find llol)/launch/llol.launch">
+        <arg name="tbb" value="$(arg tbb)"/>
+        <arg name="log" value="$(arg log)"/>
+        <arg name="vis" value="false"/>
+    </include>
+
+    <node pkg="llol" type="llol_demo.py" name="llol_demo_player" output="screen"
+          required="true" launch-prefix="python3">
+        <param name="pcap" value="$(arg pcap)"/>
+        <param name="meta" value="$(arg meta)"/>
+        <param name="divide" value="$(arg divide)"/>
+        <param name="rate" value="$(arg rate)"/>
+    </node>
+</launch>
